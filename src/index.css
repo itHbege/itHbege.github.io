@@ -1,0 +1,650 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0a0a1a;
+  font-family: 'Press Start 2P', monospace;
+  overflow: hidden;
+}
+
+.game-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0a0a1a 0%, #1a1a2e 50%, #0f0f23 100%);
+  padding: 20px;
+}
+
+.game-title {
+  font-size: 24px;
+  color: #00d9ff;
+  text-shadow: 
+    0 0 10px #00d9ff,
+    0 0 20px #00d9ff,
+    0 0 30px #00d9ff;
+  margin-bottom: 20px;
+  letter-spacing: 4px;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.game-info-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 900px;
+  padding: 10px 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 4px solid #0f3460;
+  border-radius: 8px;
+}
+
+.game-timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.timer-icon {
+  font-size: 20px;
+}
+
+.timer-text {
+  font-size: 20px;
+  color: #ffd700;
+  text-shadow: 
+    0 0 10px #ffd700,
+    0 0 20px #ffd700;
+}
+
+.health-bar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.health-bar-container.right {
+  align-items: flex-end;
+}
+
+.health-bar-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.health-bar-frame {
+  width: 200px;
+  height: 20px;
+  background: #1a1a2e;
+  border: 3px solid #0f3460;
+  position: relative;
+  overflow: hidden;
+}
+
+.health-bar-fill {
+  height: 100%;
+  border: 2px solid;
+  transition: width 0.2s ease-out;
+  box-shadow: 
+    0 0 10px currentColor,
+    inset 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.health-bar-text {
+  font-size: 8px;
+  color: #ffffff;
+}
+
+.game-canvas {
+  position: relative;
+  background: #1a1a2e;
+  border: 4px solid #0f3460;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 
+    0 0 30px rgba(0, 217, 255, 0.2),
+    inset 0 0 60px rgba(0, 0, 0, 0.5);
+}
+
+.game-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #0a0a1a 0%, #1a1a2e 70%, #16213e 100%);
+}
+
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 90px 40px, #ffffff, transparent),
+    radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 230px 80px, #ffffff, transparent),
+    radial-gradient(2px 2px at 300px 150px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 370px 50px, #ffffff, transparent),
+    radial-gradient(2px 2px at 450px 180px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 520px 100px, #ffffff, transparent),
+    radial-gradient(2px 2px at 600px 140px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 680px 60px, #ffffff, transparent),
+    radial-gradient(2px 2px at 750px 160px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 820px 90px, #ffffff, transparent);
+  background-repeat: repeat;
+  background-size: 100px 100px;
+  animation: twinkle 4s infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.city-silhouette {
+  position: absolute;
+  bottom: 80px;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: 
+    linear-gradient(180deg, transparent 0%, #0f0f23 100%),
+    repeating-linear-gradient(90deg,
+      #1a1a2e 0px,
+      #1a1a2e 50px,
+      #0f0f23 50px,
+      #0f0f23 55px,
+      #1a1a2e 55px,
+      #1a1a2e 100px
+    );
+}
+
+.city-silhouette::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 50px;
+  width: 40px;
+  height: 60px;
+  background: #0f0f23;
+}
+
+.city-silhouette::after {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: 80px;
+  width: 50px;
+  height: 80px;
+  background: #0f0f23;
+}
+
+.game-ground {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(180deg, #16213e 0%, #0f3460 100%);
+  border-top: 4px solid #0f3460;
+}
+
+.ground-pattern {
+  width: 100%;
+  height: 100%;
+  background-image: 
+    repeating-linear-gradient(90deg,
+      transparent 0px,
+      transparent 30px,
+      rgba(0, 217, 255, 0.1) 30px,
+      rgba(0, 217, 255, 0.1) 32px
+    ),
+    repeating-linear-gradient(0deg,
+      transparent 0px,
+      transparent 20px,
+      rgba(0, 217, 255, 0.05) 20px,
+      rgba(0, 217, 255, 0.05) 22px
+    );
+}
+
+.mech-character {
+  position: absolute;
+  width: 60px;
+  height: 80px;
+  z-index: 10;
+}
+
+.mech-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 3px solid;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.mech-head {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 20px;
+  border: 2px solid #000;
+}
+
+.mech-eye {
+  position: absolute;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  box-shadow: 0 0 8px #fff;
+}
+
+.mech-eye:first-child {
+  left: 4px;
+}
+
+.mech-eye:last-child {
+  right: 4px;
+}
+
+.mech-torso {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 30px;
+  border: 2px solid #000;
+}
+
+.mech-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: #ffd700;
+  border: 2px solid #000;
+  box-shadow: 0 0 10px #ffd700;
+  animation: core-pulse 2s infinite;
+}
+
+@keyframes core-pulse {
+  0%, 100% { box-shadow: 0 0 10px #ffd700; }
+  50% { box-shadow: 0 0 20px #ffd700; }
+}
+
+.mech-arm {
+  position: absolute;
+  top: 30px;
+  width: 12px;
+  height: 25px;
+  border: 2px solid #000;
+}
+
+.mech-arm-left {
+  left: 5px;
+}
+
+.mech-arm-right {
+  right: 5px;
+}
+
+.mech-hand {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border: 2px solid #000;
+}
+
+.mech-leg {
+  position: absolute;
+  bottom: 5px;
+  width: 12px;
+  height: 20px;
+  border: 2px solid #000;
+}
+
+.mech-leg-left {
+  left: 12px;
+}
+
+.mech-leg-right {
+  right: 12px;
+}
+
+.mech-shield {
+  position: absolute;
+  top: 25px;
+  left: -15px;
+  width: 20px;
+  height: 35px;
+  border: 4px solid;
+  background: rgba(0, 217, 255, 0.3);
+  animation: shield-glow 0.5s infinite alternate;
+}
+
+@keyframes shield-glow {
+  0% { box-shadow: 0 0 10px currentColor; }
+  100% { box-shadow: 0 0 25px currentColor; }
+}
+
+.mech-attack-effect {
+  position: absolute;
+  top: 30px;
+  right: -20px;
+  width: 20px;
+  height: 15px;
+  animation: attack-flash 0.2s ease-out;
+}
+
+@keyframes attack-flash {
+  0% { 
+    opacity: 1; 
+    transform: scale(1);
+    box-shadow: 0 0 20px currentColor;
+  }
+  100% { 
+    opacity: 0; 
+    transform: scale(2);
+    box-shadow: 0 0 40px currentColor;
+  }
+}
+
+.mech-name {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8px;
+  white-space: nowrap;
+  text-shadow: 0 0 5px currentColor;
+}
+
+@keyframes idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes attack {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(15px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes heavy-attack {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(-5px); }
+  70% { transform: translateX(25px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes defend {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.9); }
+}
+
+@keyframes hurt {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(2) hue-rotate(180deg); }
+}
+
+@keyframes dead {
+  0% { transform: rotate(0deg); opacity: 1; }
+  100% { transform: rotate(90deg); opacity: 0.5; }
+}
+
+.animate-idle .mech-body {
+  animation: idle 1s infinite;
+}
+
+.animate-attack .mech-arm-right {
+  animation: attack 0.2s ease-out;
+}
+
+.animate-heavy-attack .mech-arm-right {
+  animation: heavy-attack 0.4s ease-out;
+}
+
+.animate-defend .mech-body {
+  animation: defend 0.3s infinite;
+}
+
+.animate-hurt .mech-body {
+  animation: hurt 0.15s infinite;
+}
+
+.animate-dead .mech-body {
+  animation: dead 0.5s ease-out forwards;
+}
+
+.game-start-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 100;
+}
+
+.start-title {
+  font-size: 32px;
+  color: #00d9ff;
+  text-shadow: 
+    0 0 20px #00d9ff,
+    0 0 40px #00d9ff,
+    0 0 60px #00d9ff;
+  margin-bottom: 10px;
+  animation: title-pulse 2s infinite;
+}
+
+@keyframes title-pulse {
+  0%, 100% { text-shadow: 0 0 20px #00d9ff, 0 0 40px #00d9ff; }
+  50% { text-shadow: 0 0 30px #00d9ff, 0 0 60px #00d9ff, 0 0 80px #00d9ff; }
+}
+
+.start-subtitle {
+  font-size: 10px;
+  color: #888888;
+  margin-bottom: 40px;
+  letter-spacing: 8px;
+}
+
+.start-hint {
+  font-size: 8px;
+  color: #888888;
+  margin-top: 20px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.pixel-button {
+  padding: 15px 30px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  border: 4px solid;
+  background: transparent;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.2s;
+}
+
+.pixel-button.start {
+  color: #00d9ff;
+  border-color: #00d9ff;
+  text-shadow: 0 0 10px #00d9ff;
+  box-shadow: 
+    0 0 10px rgba(0, 217, 255, 0.5),
+    inset 0 0 10px rgba(0, 217, 255, 0.2);
+}
+
+.pixel-button.start:hover {
+  background: rgba(0, 217, 255, 0.2);
+  box-shadow: 
+    0 0 20px rgba(0, 217, 255, 0.8),
+    inset 0 0 20px rgba(0, 217, 255, 0.4);
+  transform: scale(1.05);
+}
+
+.pixel-button.restart {
+  color: #00ff88;
+  border-color: #00ff88;
+  text-shadow: 0 0 10px #00ff88;
+}
+
+.pixel-button.restart:hover {
+  background: rgba(0, 255, 136, 0.2);
+}
+
+.pixel-button.reset {
+  color: #ff2d55;
+  border-color: #ff2d55;
+  text-shadow: 0 0 10px #ff2d55;
+}
+
+.pixel-button.reset:hover {
+  background: rgba(255, 45, 85, 0.2);
+}
+
+.game-result-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 100;
+  animation: fade-in 0.3s ease-out;
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.game-result-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.game-result-title {
+  font-size: 24px;
+  color: #ffd700;
+  text-shadow: 
+    0 0 20px #ffd700,
+    0 0 40px #ffd700;
+}
+
+.game-result-winner {
+  font-size: 28px;
+}
+
+.winner-text {
+  color: #00ff88;
+  text-shadow: 
+    0 0 20px #00ff88,
+    0 0 40px #00ff88;
+}
+
+.draw-text {
+  color: #ffd700;
+  text-shadow: 
+    0 0 20px #ffd700,
+    0 0 40px #ffd700;
+}
+
+.game-result-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.game-controls {
+  display: flex;
+  justify-content: space-between;
+  width: 900px;
+  gap: 20px;
+}
+
+.controls-container {
+  flex: 1;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 3px solid;
+  border-radius: 8px;
+}
+
+.controls-title {
+  font-size: 10px;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.control-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.control-key {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid;
+  font-size: 10px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.control-action {
+  font-size: 6px;
+  color: #888888;
+}
